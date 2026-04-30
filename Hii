@@ -1,0 +1,66 @@
+def get_bot_response(user_input):
+    """
+    Function to handle everyday conversation rules using if-elif statements.
+    """
+    # Convert input to lowercase and remove extra whitespace
+    cleaned_input = user_input.lower().strip()
+    
+    # 1. Greetings
+    if cleaned_input in ["hello", "hi", "hey"]:
+        return "Hi there!"
+    elif "good morning" in cleaned_input:
+        return "Good morning! Hope you have a great day ahead."
+    elif "good evening" in cleaned_input:
+        return "Good evening! How was your day?"
+    elif "good night" in cleaned_input:
+        return "Good night! Sleep well."
+        
+    # 2. Small Talk & Well-being
+    elif "how are you" in cleaned_input:
+        return "I'm doing well, thanks for asking! How about you?"
+    elif "what's up" in cleaned_input or "whats up" in cleaned_input:
+        return "Not much, just ready to chat. What's up with you?"
+    elif "your name" in cleaned_input:
+        return "I don't have a real name, but you can call me Chatbot."
+    elif "weather" in cleaned_input:
+        return "I can't look outside my computer, but I hope it's nice where you are!"
+        
+    # 3. Politeness
+    elif "thank you" in cleaned_input or "thanks" in cleaned_input:
+        return "You're very welcome!"
+    elif "sorry" in cleaned_input:
+        return "No worries at all!"
+        
+    # 4. Farewells
+    elif cleaned_input in ["bye", "goodbye", "see ya", "catch you later"]:
+        return "Goodbye! It was nice talking to you."
+        
+    # 5. Fallback (If no rules match)
+    else:
+        return "I'm still learning! Could you try saying that a different way?"
+
+
+def start_chat():
+    """
+    Main loop to run the chatbot.
+    """
+    print("Chatbot: Hello! Let's chat. (Type 'bye' to exit)")
+    print("-" * 40)
+    
+    while True:
+        # Get user input
+        user_message = input("You: ")
+        
+        # Fetch the bot's response
+        bot_reply = get_bot_response(user_message)
+        
+        # Display the response
+        print(f"Chatbot: {bot_reply}")
+        
+        # Exit condition: Stop the loop if a farewell phrase is used
+        if user_message.lower().strip() in ["bye", "goodbye", "see ya"]:
+            break
+
+# Run the program
+if __name__ == "__main__":
+    start_chat()
